@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — ShopTech{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+  <h1>🔐 Secure Checkout</h1>
+
+  {% if not items %}
+  <div style="text-align:center;padding:3rem;color:var(--text-muted);">
+    <p>No items in cart. <a href="{{ url_for('products') }}" style="color:var(--accent)">Go Shopping →</a></p>
+  </div>
+  {% else %}
+
+  <form action="{{ url_for('checkout') }}" method="post">
+  <div class="checkout-grid">
+
+    <!-- LEFT: Forms -->
+    <div>
+      <!-- Contact Info -->
+      <div class="form-card">
+        <h3>👤 Contact Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" name="fname" placeholder="Ravi" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="lname" placeholder="Kumar" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="email" placeholder="ravi@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="phone" placeholder="+91 9876543210" required />
+        </div>
+      </div>
+
+      <!-- Shipping -->
+      <div class="form-card">
+        <h3>📦 Shipping Address</h3>
+        <div class="form-group">
+          <label>Address Line 1 *</label>
+          <input type="text" name="addr1" placeholder="Flat/House No, Building Name" required />
+        </div>
+        <div class="form-group">
+          <label>Address Line 2</label>
+          <input type="text" name="addr2" placeholder="Street, Area (optional)" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" name="city" placeholder="Hyderabad" required />
+          </div>
+          <div class="form-group">
+            <label>PIN Code *</label>
+            <input type="text" name="pin" placeholder="500072" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <select name="state" required>
+            <option value="">Select State</option>
+            <option>Telangana</option>
+            <option>Andhra Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Karnataka</option>
+            <option>Tamil Nadu</option>
+            <option>Delhi</option>
+            <option>Gujarat</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="form-card">
+        <h3>💳 Payment Details</h3>
+        <div class="form-group">
+          <label>Card Number *</label>
+          <input type="text" name="card" placeholder="1234 5678 9012 3456" maxlength="19" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry *</label>
+            <input type="text" name="expiry" placeholder="MM / YY" maxlength="7" required />
+          </div>
+          <div class="form-group">
+            <label>CVV *</label>
+            <input type="text" name="cvv" placeholder="•••" maxlength="3" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Name on Card *</label>
+          <input type="text" name="cardname" placeholder="RAVI KUMAR" required />
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Order Summary -->
+    <div>
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="order-items">
+          {% for item in items %}
+          <div class="order-item">
+            <span class="order-item-name">{{ item.name }} × {{ item.qty }}</span>
+            <span class="order-item-price">₹{{ "{:,}".format(item.subtotal) }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="summary-row"><span>Subtotal</span><span>₹{{ "{:,}".format(total) }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span style="color:var(--success)">FREE</span></div>
+        <div class="summary-row"><span>GST (18%)</span><span>₹{{ "{:,}".format((total * 0.18)|int) }}</span></div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span>₹{{ "{:,}".format(total + (total * 0.18)|int) }}</span>
+        </div>
+        <button type="submit" class="btn-place">✓ Place Order</button>
+        <p style="text-align:center;font-size:.75rem;color:var(--text-dim);margin-top:1rem;">🔒 Secured by 256-bit SSL encryption</p>
+      </div>
+    </div>
+
+  </div>
+  </form>
+
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Format card number with spaces
+document.querySelector('input[name="card"]')?.addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+  e.target.value = val.replace(/(.{4})/g, '$1 ').trim();
+});
+// Format expiry with slash
+document.querySelector('input[name="expiry"]')?.addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+  if (val.length > 2) val = val.slice(0,2) + ' / ' + val.slice(2);
+  e.target.value = val;
+});
+</script>
+{% endblock %}

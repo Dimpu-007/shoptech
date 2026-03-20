@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Order Placed — ShopTech{% endblock %}
+
+{% block content %}
+<div class="success-page">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h1>Order Placed!</h1>
+    <p>Thank you for your purchase! Your order has been confirmed and will be dispatched within 24 hours. You'll receive a tracking update via email.</p>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:2rem;font-size:.85rem;color:var(--text-muted);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;"><span>Order ID</span><span style="color:var(--accent);font-weight:700;">#ST{{ range(10000,99999)|random }}</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Estimated Delivery</span><span style="color:var(--success);">2–4 Business Days</span></div>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{{ url_for('home') }}" class="btn-primary">Back to Home</a>
+      <a href="{{ url_for('products') }}" class="btn-secondary">Shop More</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

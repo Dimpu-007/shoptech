@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart — ShopTech{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+  <h1>🛒 Your Cart</h1>
+
+  {% if items %}
+  <form action="{{ url_for('update_cart') }}" method="post">
+    <div class="cart-grid">
+      <!-- Cart Items -->
+      <div>
+        <div class="cart-items">
+          {% for item in items %}
+          <div class="cart-item">
+            <div class="cart-item-img">
+              {% if item.img == 'headphones1' %}🎧
+              {% elif item.img == 'monitor1' %}🖥️
+              {% elif item.img == 'earbuds1' %}🎵
+              {% elif item.img == 'mouse1' %}🖱️
+              {% elif item.img == 'keyboard1' %}⌨️
+              {% elif item.img == 'camera1' %}📷
+              {% elif item.img == 'powerbank1' %}🔋
+              {% elif item.img == 'pi1' %}💻
+              {% else %}📦{% endif %}
+            </div>
+            <div>
+              <div class="cart-item-cat">{{ item.category }}</div>
+              <div class="cart-item-name">{{ item.name }}</div>
+              <div class="cart-item-price">₹{{ "{:,}".format(item.price) }} each</div>
+            </div>
+            <div class="cart-item-right">
+              <div class="cart-item-sub">₹{{ "{:,}".format(item.subtotal) }}</div>
+              <input type="number" name="qty_{{ item.id }}" value="{{ item.qty }}" min="0" max="10" class="cart-qty" />
+              <a href="{{ url_for('remove_from_cart', pid=item.id) }}" class="btn-remove">✕ Remove</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn-secondary" style="margin-top:1rem;padding:.6rem 1.5rem;cursor:pointer;">↻ Update Cart</button>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal ({{ items|length }} items)</span><span>₹{{ "{:,}".format(total) }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span style="color:var(--success)">FREE</span></div>
+        <div class="summary-row"><span>Tax (18% GST)</span><span>₹{{ "{:,}".format((total * 0.18)|int) }}</span></div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span>₹{{ "{:,}".format(total + (total * 0.18)|int) }}</span>
+        </div>
+        <a href="{{ url_for('checkout') }}" class="btn-checkout" style="display:block;text-align:center;">Proceed to Checkout →</a>
+        <a href="{{ url_for('products') }}" style="display:block;text-align:center;margin-top:1rem;font-size:.85rem;color:var(--text-muted);">← Continue Shopping</a>
+      </div>
+    </div>
+  </form>
+
+  {% else %}
+  <div class="cart-empty">
+    <div class="empty-icon">🛒</div>
+    <h2 style="font-family:var(--font-head);font-size:1.5rem;margin-bottom:.75rem;">Your cart is empty</h2>
+    <p>Looks like you haven't added anything yet.</p>
+    <a href="{{ url_for('products') }}" class="btn-primary" style="display:inline-flex;margin-top:1.5rem;">Start Shopping →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Shop — ShopTech{% endblock %}
+
+{% block content %}
+<section class="products-section">
+  <div class="section-header">
+    <h2>All Products</h2>
+    <p>Browse our full collection of premium electronics & gadgets</p>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="cat-bar">
+    {% for cat in categories %}
+    <a href="{{ url_for('products') }}?category={{ cat }}{% if search %}&search={{ search }}{% endif %}"
+       class="cat-pill {% if cat == selected %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+  </div>
+
+  {% if search %}
+  <p style="text-align:center;color:var(--text-muted);margin-bottom:1.5rem;">
+    Showing results for <strong style="color:var(--accent)">"{{ search }}"</strong>
+    — {{ products|length }} found
+    <a href="{{ url_for('products') }}" style="color:var(--error);margin-left:.5rem;">✕ Clear</a>
+  </p>
+  {% endif %}
+
+  {% if products %}
+  <div class="product-grid">
+    {% for p in products %}
+    <div class="product-card">
+      <div class="card-img">
+        {% if p.badge %}<span class="card-badge">{{ p.badge }}</span>{% endif %}
+        {% if p.img == 'headphones1' %}🎧
+        {% elif p.img == 'monitor1' %}🖥️
+        {% elif p.img == 'earbuds1' %}🎵
+        {% elif p.img == 'mouse1' %}🖱️
+        {% elif p.img == 'keyboard1' %}⌨️
+        {% elif p.img == 'camera1' %}📷
+        {% elif p.img == 'powerbank1' %}🔋
+        {% elif p.img == 'pi1' %}💻
+        {% else %}📦{% endif %}
+      </div>
+      <div class="card-body">
+        <div class="card-category">{{ p.category }}</div>
+        <div class="card-name">{{ p.name }}</div>
+        <div class="card-desc">{{ p.desc }}</div>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">₹{{ "{:,}".format(p.price) }}</div>
+            <div class="card-rating">{{ '★' * p.rating|int }} ({{ p.reviews }})</div>
+          </div>
+        </div>
+        <a href="{{ url_for('product_detail', pid=p.id) }}" class="btn-card">View Details</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:4rem;color:var(--text-muted);">
+    <div style="font-size:4rem;margin-bottom:1rem;">🔍</div>
+    <h3 style="font-family:var(--font-head);margin-bottom:.5rem;">No products found</h3>
+    <p>Try a different search term or category.</p>
+    <a href="{{ url_for('products') }}" class="btn-primary" style="margin-top:1.5rem;display:inline-flex;">View All</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

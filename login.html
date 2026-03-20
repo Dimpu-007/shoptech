@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Login — ShopTech{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Welcome Back ⚡</h1>
+    <p class="sub">Sign in to your ShopTech account</p>
+
+    <form method="post">
+      <div class="auth-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="your_username" required autofocus />
+      </div>
+      <div class="auth-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn-auth">Sign In →</button>
+    </form>
+
+    <div class="auth-switch">
+      Don't have an account? <a href="{{ url_for('register') }}">Create one free</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
